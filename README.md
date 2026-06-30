@@ -4,8 +4,6 @@ A Python application for visualizing Formula 1 race telemetry and replaying race
 
 ![Race Replay Preview](./resources/preview.png)
 
-> **HUGE NEWS:** The telemetry stream feature is now in a usable state. See the [telemetry demo documentation](./telemetry.md) for access instructions, data format details, and usage ideas.
-
 ## Features
 
 - **Race Replay Visualization:** Watch the race unfold with real-time driver positions on a rendered track.
@@ -17,6 +15,7 @@ A Python application for visualizing Formula 1 race telemetry and replaying race
 - **Interactive Controls:** Pause, rewind, fast forward, and adjust playback speed using on-screen buttons or keyboard shortcuts.
 - **Legend:** On-screen legend explains all controls.
 - **Driver Telemetry Insights:** View speed, gear, DRS status, and current lap for selected drivers when selected on the leaderboard.
+- **Practice Session Support:** Analyze FP1, FP2, and FP3 sessions with tire strategy tracking, setup change detection, and driver performance metrics.
 
 ## Controls
 
@@ -71,6 +70,41 @@ The SC position computation happens in `_compute_safety_car_positions()` in `src
 ## Qualifying Session Support (in development)
 
 Recently added support for Qualifying session replays with telemetry visualization including speed, gear, throttle, and brake over the lap distance. This feature is still being refined.
+
+## Practice Session Support
+
+Experience comprehensive free practice session analysis with tire testing progression and driver performance insights!
+
+### Features
+
+- **FP1, FP2, FP3 Analysis:** View all three practice sessions from any race weekend
+- **Tire Strategy Tracking:** 
+  - Track tire compound changes lap-by-lap
+  - Identify tire degradation patterns
+  - Compare performance across different compounds
+- **Setup Change Detection:** Automatically detect potential setup modifications based on lap time improvements
+- **Driver Performance Metrics:**
+  - Best lap times per compound
+  - Average lap times
+  - Total mileage estimation
+  - Lap count and compound progression
+- **Practice Overview Dashboard:**
+  - Side-by-side driver comparison
+  - Tire testing summary
+  - Performance statistics
+
+### How to Use Practice Sessions
+
+**Using GUI Menu:**
+
+Then select Year, Round, and Session Type: `FP1`, `FP2`, or `FP3`
+
+**Using Command Line:**
+
+The practice session analyzer provides multiple visualization modes:
+1. **Overview** - Summary of all drivers' tire strategies and performance
+2. **Tire Analysis** - Detailed tire stint timeline and degradation data
+3. **Driver Detail** - Comprehensive statistics for selected driver
 
 ## Requirements
 
@@ -136,6 +170,23 @@ This will open a graphical interface where you can select the year and round of 
 ```bash
 python main.py --cli
 ```
+### Practice Session Replay
+
+To run a practice session replay, use the `--fp1`, `--fp2`, or `--fp3` flags:
+
+```bash
+# Free Practice 1
+python main.py --viewer --year 2025 --round 5 --fp1
+
+# Free Practice 2
+python main.py --viewer --year 2025 --round 5 --fp2
+
+# Free Practice 3
+python main.py --viewer --year 2025 --round 5 --fp3
+```
+
+The practice session analyzer will display tire strategy summaries, degradation analysis, setup change detection, and performance metrics.
+
 
 ![CLI Menu Preview](./resources/cli-menu.gif)
 
@@ -188,12 +239,15 @@ f1-race-replay/
 ├── src/
 │   ├── f1_data.py            # Telemetry loading, processing, frame generation & SC position simulation
 │   ├── arcade_replay.py      # Visualization and UI logic
+│   ├── run_session.py        # Session runner
 │   └── ui_components.py      # UI components like buttons and leaderboard
 │   ├── interfaces/
-│   │   └── qualifying.py     # Qualifying session interface and telemetry visualization
-│   │   └── race_replay.py    # Race replay interface, SC rendering & telemetry visualization
+│   │   ├── qualifying.py     # Qualifying session interface and telemetry visualization
+│   │   ├── race_replay.py    # Race replay interface, SC rendering & telemetry visualization
+│   │   └── practice_replay.py # Practice session interface and analysis (NEW)
 │   └── lib/
-│       └── tyres.py          # Type definitions for telemetry data structures
+│       ├── practice_analyzer.py  # Practice session analysis engine (NEW)
+│       ├── tyres.py          # Type definitions for telemetry data structures
 │       └── time.py           # Time formatting utilities
 └── .fastf1-cache/            # FastF1 cache folder (created automatically upon first run)
 └── computed_data/            # Computed telemetry data (created automatically upon first run)
