@@ -244,9 +244,9 @@ f1-race-replay/
 │   ├── interfaces/
 │   │   ├── qualifying.py     # Qualifying session interface and telemetry visualization
 │   │   ├── race_replay.py    # Race replay interface, SC rendering & telemetry visualization
-│   │   └── practice_replay.py # Practice session interface and analysis (NEW)
+│   │   └── practice_replay.py # Practice session interface and analysis 
 │   └── lib/
-│       ├── practice_analyzer.py  # Practice session analysis engine (NEW)
+│       ├── practice_analyzer.py  # Practice session analysis engine 
 │       ├── tyres.py          # Type definitions for telemetry data structures
 │       └── time.py           # Time formatting utilities
 └── .fastf1-cache/            # FastF1 cache folder (created automatically upon first run)
